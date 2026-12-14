@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug main.py",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "main",
+            "args": ["https://example.com"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
+
+// {
+//     "version": "0.2.0",
+//     "configurations": [
+//         {
+//             "name": "Debug main.py",
+//             "type": "debugpy",
+//             "request": "launch",
+//             "module": "main",
+//             "args": ["https://example.com"],
+//             "console": "integratedTerminal",
+//             "justMyCode": true
+//         }
+//     ]
+// }
