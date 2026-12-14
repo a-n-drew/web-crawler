@@ -1,14 +1,15 @@
-import sys
-from urllib.parse import urlparse, urlsplit
 import asyncio
-import argparse
+import sys
 from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlparse, urlsplit
 
-import requests
 import aiohttp
+import requests
 
 from crawl import extract_page_data, normalize_url
 from json_report import write_json_report
+
 
 def is_valid_url(url: str) -> bool:
     parsed = urlparse(url)
@@ -166,19 +167,20 @@ async def main():
        
     # url = "https://learnwebscraping.dev/"
     # uv run main.py https://learnwebscraping.dev/
-    # url = args.url 
-    # max_concurrency = args.max_concurrency
-    # max_pages = args.max_pages
+
     print(f"starting crawl of: {url}\nmax concurrency: {max_concurrency}\nmax pages: {max_pages}")
     
     data = await crawl_site_async(url, max_concurrency, max_pages) 
     
     print(f"Number of pages processed: {len(data)}")
-    # for key, value in data.items():
-    #     print(f"{key}: {value}")
+
     date = datetime.now().strftime("%Y%m%d_%H%M%S")    
-    filename = f"{urlsplit(url).hostname}_{max_concurrency}_{max_pages}_{date}.json"
-    write_json_report(data, "report.json")    
+    report_dir = Path("reports")
+    report_dir.mkdir(parents=True, exist_ok=True)
+
+    filename = report_dir / f"{urlsplit(url).hostname}_{max_concurrency}_{max_pages}_{date}.json"
+
+    write_json_report(data, filename)
 
 
 if __name__ == "__main__":

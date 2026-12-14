@@ -1,5 +1,6 @@
 import json
 
+
 def write_json_report(page_data, filename):
     pages = sorted(page_data.values(), key=lambda p: p["url"])
 
