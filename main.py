@@ -2,12 +2,13 @@ import sys
 from urllib.parse import urlparse, urlsplit
 import asyncio
 import argparse
+from datetime import datetime
 
 import requests
 import aiohttp
 
 from crawl import extract_page_data, normalize_url
-
+from json_report import write_json_report
 
 def is_valid_url(url: str) -> bool:
     parsed = urlparse(url)
@@ -173,8 +174,11 @@ async def main():
     data = await crawl_site_async(url, max_concurrency, max_pages) 
     
     print(f"Number of pages processed: {len(data)}")
-    for key, value in data.items():
-        print(f"{key}: {value}")
+    # for key, value in data.items():
+    #     print(f"{key}: {value}")
+    date = datetime.now().strftime("%Y%m%d_%H%M%S")    
+    filename = f"{urlsplit(url).hostname}_{max_concurrency}_{max_pages}_{date}.json"
+    write_json_report(data, "report.json")    
 
 
 if __name__ == "__main__":
